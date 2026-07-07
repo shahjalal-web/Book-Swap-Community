@@ -1,0 +1,62 @@
+.profile-page__layout {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+}
+
+.profile-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.profile-card--danger {
+  border-color: var(--color-danger);
+}
+
+.profile-card--danger h2 {
+  color: var(--color-danger);
+}
+
+.profile-card__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.profile-card__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-teal);
+}
+
+.profile-card__avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  font-family: var(--font-heading);
+}
+
+.profile-card__name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.profile-card__email {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+@media (max-width: 860px) {
+  .profile-page__layout {
+    grid-template-columns: 1fr;
+  }
+}

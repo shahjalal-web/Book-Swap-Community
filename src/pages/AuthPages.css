@@ -1,0 +1,54 @@
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-7);
+}
+
+.auth-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  width: 100%;
+  max-width: 460px;
+}
+
+.auth-card h1 {
+  margin-bottom: var(--space-2);
+}
+
+.auth-card__helper {
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+}
+
+.auth-card__footer {
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.auth-card__demo-list {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-paper);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+
+.auth-card__demo-list summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.auth-card__demo-list table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-3);
+}
+
+.auth-card__demo-list td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-divider);
+}

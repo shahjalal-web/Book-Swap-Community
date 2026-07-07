@@ -1,0 +1,21 @@
+.history-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 220px;
+  margin-bottom: var(--space-5);
+}
+
+.history-filter label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.history-filter select {
+  min-height: var(--control-height);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius);
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+}

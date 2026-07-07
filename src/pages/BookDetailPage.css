@@ -1,0 +1,108 @@
+.book-detail {
+  padding-block: var(--space-2);
+}
+
+.book-detail__grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: var(--space-7);
+}
+
+.book-detail__cover img,
+.book-detail__cover-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--color-divider);
+}
+
+.book-detail__author {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+}
+
+.book-detail__meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+}
+
+.book-detail__meta dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.book-detail__meta dd {
+  margin: var(--space-1) 0 0;
+  font-weight: 600;
+}
+
+.book-detail__owner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+}
+
+.book-detail__owner-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-teal);
+}
+
+.book-detail__owner-avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.book-detail__owner-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.book-detail__owner-neighborhood {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.book-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.book-detail__eligibility {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+@media (max-width: 780px) {
+  .book-detail__grid {
+    grid-template-columns: 1fr;
+  }
+  .book-detail__cover {
+    max-width: 280px;
+  }
+  .book-detail__meta {
+    grid-template-columns: 1fr 1fr;
+  }
+}

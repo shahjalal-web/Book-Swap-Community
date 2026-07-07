@@ -1,0 +1,45 @@
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.catalog-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 160px;
+}
+
+.catalog-filters__group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+.catalog-filters__group select {
+  min-height: var(--control-height);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius);
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+}
+
+.catalog-filters__clear {
+  align-self: flex-end;
+}
+
+@media (max-width: 640px) {
+  .catalog-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .catalog-filters__group {
+    min-width: 0;
+  }
+  .catalog-filters__clear {
+    align-self: stretch;
+  }
+}

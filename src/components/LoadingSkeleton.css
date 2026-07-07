@@ -1,0 +1,39 @@
+.skeleton-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.skeleton-grid--list {
+  grid-template-columns: 1fr;
+}
+
+.skeleton {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, #e9e3d6 25%, #f3efe4 37%, #e9e3d6 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+
+.skeleton--card {
+  height: 300px;
+}
+
+.skeleton--list {
+  height: 88px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,21 @@
+BookSwap_Frontend_Application_Delivery/
+  src/
+    assets/
+    components/
+    data/
+    hooks/
+    layouts/
+    pages/
+    styles/
+    utils/
+    App.jsx
+    main.jsx
+  public/
+  screenshots/
+    desktop/
+    tablet/
+    mobile/
+  index.html
+  package.json
+  vite.config.js
+  README.md

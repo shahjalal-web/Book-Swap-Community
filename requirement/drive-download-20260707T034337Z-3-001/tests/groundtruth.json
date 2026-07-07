@@ -1,0 +1,44 @@
+{
+  "deliveryRoot": "BookSwap_Frontend_Application_Delivery",
+  "requiredRoutes": [
+    "/",
+    "/register",
+    "/login",
+    "/dashboard",
+    "/profile",
+    "/books",
+    "/books/:bookId",
+    "/books/new",
+    "/books/:bookId/edit",
+    "/requests",
+    "/requests/history",
+    "/community"
+  ],
+  "requiredDataCounts": {
+    "users": 6,
+    "books": 12,
+    "requests": 8,
+    "activity": 6
+  },
+  "requiredStatuses": [
+    "Available",
+    "Reserved",
+    "Exchanged",
+    "Pending",
+    "Accepted",
+    "Rejected",
+    "Cancelled",
+    "Completed"
+  ],
+  "requiredSorts": [
+    "Newest",
+    "Title A to Z",
+    "Author A to Z"
+  ],
+  "minimumWidths": [
+    320,
+    768,
+    1440
+  ],
+  "buildCommand": "npm run build"
+}
