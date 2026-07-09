@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { useToast } from '../context/ToastContext'
-import { TextField } from '../components/FormField'
+import { TextField, PasswordField } from '../components/FormField'
 import { Button } from '../components/Button'
 import './AuthPages.css'
 
@@ -58,18 +58,16 @@ export function RegisterPage() {
             onChange={(event) => updateField('email', event.target.value)}
             error={errors.email}
           />
-          <TextField
+          <PasswordField
             label="Password"
-            type="password"
             required
             hint="At least 8 characters with uppercase, lowercase, and a number."
             value={fields.password}
             onChange={(event) => updateField('password', event.target.value)}
             error={errors.password}
           />
-          <TextField
+          <PasswordField
             label="Confirm password"
-            type="password"
             required
             value={fields.confirmPassword}
             onChange={(event) => updateField('confirmPassword', event.target.value)}

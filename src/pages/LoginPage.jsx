@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { useToast } from '../context/ToastContext'
-import { TextField } from '../components/FormField'
+import { TextField, PasswordField } from '../components/FormField'
 import { Button } from '../components/Button'
 import { validateLogin } from '../utils/validators'
 import demoAccounts from '../data/sample_users.json'
@@ -61,9 +61,8 @@ export function LoginPage() {
             onChange={(event) => updateField('email', event.target.value)}
             error={fieldErrors.email}
           />
-          <TextField
+          <PasswordField
             label="Password"
-            type="password"
             required
             value={fields.password}
             onChange={(event) => updateField('password', event.target.value)}
