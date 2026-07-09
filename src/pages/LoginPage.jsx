@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { useToast } from '../context/ToastContext'
 import { TextField } from '../components/FormField'
@@ -9,13 +9,15 @@ import demoAccounts from '../data/sample_users.json'
 import './AuthPages.css'
 
 export function LoginPage() {
-  const { login } = useApp()
+  const { login, currentUser } = useApp()
   const { addToast } = useToast()
   const navigate = useNavigate()
   const location = useLocation()
   const [fields, setFields] = useState({ email: '', password: '' })
   const [fieldErrors, setFieldErrors] = useState({})
   const [formError, setFormError] = useState('')
+
+  if (currentUser) return <Navigate to="/dashboard" replace />
 
   function updateField(name, value) {
     setFields((prev) => ({ ...prev, [name]: value }))

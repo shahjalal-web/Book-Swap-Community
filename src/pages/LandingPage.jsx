@@ -19,7 +19,7 @@ const VALUE_PROPS = [
 ]
 
 export function LandingPage() {
-  const { books, getUserById } = useApp()
+  const { books, getUserById, currentUser } = useApp()
   const featured = [...books]
     .filter((book) => book.availability === 'Available')
     .sort((a, b) => new Date(b.addedOn) - new Date(a.addedOn))
@@ -39,9 +39,15 @@ export function LandingPage() {
             <Link to="/books" className="btn btn--primary">
               Browse available books
             </Link>
-            <Link to="/register" className="btn btn--secondary">
-              Create an account
-            </Link>
+            {currentUser ? (
+              <Link to="/dashboard" className="btn btn--secondary">
+                Go to your dashboard
+              </Link>
+            ) : (
+              <Link to="/register" className="btn btn--secondary">
+                Create an account
+              </Link>
+            )}
           </div>
         </div>
       </section>
