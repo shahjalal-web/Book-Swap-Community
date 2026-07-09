@@ -52,6 +52,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  cursor: default;
 }
 
 #root {
