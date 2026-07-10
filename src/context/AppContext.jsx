@@ -169,7 +169,15 @@ export function AppProvider({ children }) {
         coverPreview: fields.coverPreview || null,
         addedOn: today(),
       }
-      setData((prev) => ({ ...prev, books: [...prev.books, newBook] }))
+      const newActivity = {
+        id: generateId('a'),
+        type: 'listing',
+        userId: currentUser.id,
+        bookId: newBook.id,
+        text: `${currentUser.name.split(' ')[0]} added ${newBook.title}`,
+        occurredOn: new Date().toISOString(),
+      }
+      setData((prev) => ({ ...prev, books: [...prev.books, newBook], activity: [newActivity, ...prev.activity] }))
       return { ok: true, book: newBook }
     },
     [currentUser]
@@ -256,22 +264,27 @@ export function AppProvider({ children }) {
   )
 
   const transitionRequest = useCallback(
-    (requestId, { allowedFrom, nextStatus, role, bookAvailability }) => {
+    (requestId, { allowedFrom, nextStatus, role, bookAvailability, buildActivity }) => {
       const request = requests.find((item) => item.id === requestId)
       if (!request || !currentUser) return { ok: false }
       const requiredUserId = role === 'owner' ? request.ownerId : request.requesterId
       if (requiredUserId !== currentUser.id) return { ok: false }
       if (!allowedFrom.includes(request.status)) return { ok: false }
 
-      setData((prev) => ({
-        ...prev,
-        requests: prev.requests.map((item) =>
-          item.id === requestId ? { ...item, status: nextStatus, updatedOn: today() } : item
-        ),
-        books: bookAvailability
-          ? prev.books.map((book) => (book.id === request.bookId ? { ...book, availability: bookAvailability } : book))
-          : prev.books,
-      }))
+      setData((prev) => {
+        const book = prev.books.find((item) => item.id === request.bookId) || null
+        const activityEntry = buildActivity ? buildActivity({ request, book, users: prev.users }) : null
+        return {
+          ...prev,
+          requests: prev.requests.map((item) =>
+            item.id === requestId ? { ...item, status: nextStatus, updatedOn: today() } : item
+          ),
+          books: bookAvailability
+            ? prev.books.map((b) => (b.id === request.bookId ? { ...b, availability: bookAvailability } : b))
+            : prev.books,
+          activity: activityEntry ? [activityEntry, ...prev.activity] : prev.activity,
+        }
+      })
       return { ok: true }
     },
     [requests, currentUser]
@@ -279,7 +292,24 @@ export function AppProvider({ children }) {
 
   const acceptRequest = useCallback(
     (requestId) =>
-      transitionRequest(requestId, { allowedFrom: ['Pending'], nextStatus: 'Accepted', role: 'owner', bookAvailability: 'Reserved' }),
+      transitionRequest(requestId, {
+        allowedFrom: ['Pending'],
+        nextStatus: 'Accepted',
+        role: 'owner',
+        bookAvailability: 'Reserved',
+        buildActivity: ({ request, users }) => {
+          const requester = users.find((user) => user.id === request.requesterId)
+          if (!requester) return null
+          return {
+            id: generateId('a'),
+            type: 'exchange',
+            userId: requester.id,
+            bookId: request.bookId,
+            text: `${requester.name.split(' ')[0]} received an accepted exchange request`,
+            occurredOn: new Date().toISOString(),
+          }
+        },
+      }),
     [transitionRequest]
   )
   const rejectRequest = useCallback(
@@ -292,7 +322,24 @@ export function AppProvider({ children }) {
   )
   const completeRequest = useCallback(
     (requestId) =>
-      transitionRequest(requestId, { allowedFrom: ['Accepted'], nextStatus: 'Completed', role: 'owner', bookAvailability: 'Exchanged' }),
+      transitionRequest(requestId, {
+        allowedFrom: ['Accepted'],
+        nextStatus: 'Completed',
+        role: 'owner',
+        bookAvailability: 'Exchanged',
+        buildActivity: ({ request, book, users }) => {
+          const owner = users.find((user) => user.id === request.ownerId)
+          if (!owner || !book) return null
+          return {
+            id: generateId('a'),
+            type: 'exchange',
+            userId: owner.id,
+            bookId: request.bookId,
+            text: `${owner.name.split(' ')[0]} completed an exchange for ${book.title}`,
+            occurredOn: new Date().toISOString(),
+          }
+        },
+      }),
     [transitionRequest]
   )
 
